@@ -37,6 +37,7 @@ enum RESULT_CODES : uint8_t {
     INVALID_COMMAND,
     INVALID_PARAMETERS,
     EXIT,
+    CANNOT_REMOVE_ACTIVE_DIRECTORY,
 
     RESULT_CODES_COUNT  // Must always be last
 };
@@ -74,7 +75,8 @@ const std::vector<std::string> RESULT_CODE_NAMES = {
     "FILESYSTEM_NOT_FORMATED",
     "INVALID_COMMAND",
     "INVALID_PARAMETERS",
-    "EXIT"
+    "EXIT",
+    "CANNOT_REMOVE_ACTIVE_DIRECTORY",
 };
 
 // =====================================================

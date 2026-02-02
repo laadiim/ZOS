@@ -2,6 +2,8 @@
 #include <cstring>
 #include <vector>
 
+#include "INode.h"
+
 // =====================================================
 // Constructors
 // =====================================================
@@ -45,7 +47,7 @@ const uint8_t* DataBlock::data() const {
  * All bytes in the block payload are set to zero.
  */
 void DataBlock::clear() {
-    buffer.fill(0);
+    buffer.fill(INode::NO_BLOCK);
 }
 
 /**

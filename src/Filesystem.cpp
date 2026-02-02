@@ -427,7 +427,9 @@ CommandResultMessage Filesystem::removeFile(const std::string &path) {
     if (!childId) {
         return CommandResultMessage(RESULT_CODES::PATH_NOT_FOUND);
     }
-
+    if (*childId == this->currentNode.id) {
+        return CommandResultMessage(RESULT_CODES::CANNOT_REMOVE_ACTIVE_DIRECTORY);
+    }
     INode child = ReadINode(*childId);
 
     // Prevent removal of non-empty directory
@@ -435,6 +437,7 @@ CommandResultMessage Filesystem::removeFile(const std::string &path) {
         DirectoryHandler::GetChildren(*this, child).size() > 2) {
         return CommandResultMessage(RESULT_CODES::NOT_EMPTY);
     }
+
 
     auto res = DirectoryHandler::RemoveChild(*this, parent, name);
     if (res.Code == RESULT_CODES::OK) {
@@ -948,7 +951,7 @@ CommandResultMessage Filesystem::format(const std::string& size) {
 
     FileIOHandler->Empty();
 
-    constexpr uint32_t BLOCK_SIZE = 1024;
+    constexpr uint32_t BLOCK_SIZE = DataBlock::BLOCK_SIZE;
     constexpr uint32_t BLOCKS_PER_INODE = 4;
 
     uint64_t blocks = totalBytes / BLOCK_SIZE;

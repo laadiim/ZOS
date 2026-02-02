@@ -78,7 +78,7 @@ FileHandler::WriteFile(
     }
 
     // 1️⃣ Free ONLY data blocks owned by this inode
-    auto oldBlocks = node.GetDataLinks(filesystem);
+    auto oldBlocks = node.GetBlocks(filesystem);
     for (uint64_t blockId : oldBlocks) {
         filesystem.FreeBlock(blockId);
     }
